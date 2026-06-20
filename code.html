@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SuperApp - Unified Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            display: block !important;
+        }
+        .nav-active {
+            color: #470085 !important;
+            font-weight: 600 !important;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9f9;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "on-secondary-container": "#006573",
+                "surface-container-highest": "#e2e2e2",
+                "on-error": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "on-surface": "#1a1c1c",
+                "tertiary-fixed-dim": "#5cdf7e",
+                "on-primary-fixed": "#2a0053",
+                "surface-bright": "#f9f9f9",
+                "secondary": "#006876",
+                "tertiary-container": "#005322",
+                "inverse-on-surface": "#f1f1f1",
+                "surface-container-low": "#f3f3f3",
+                "primary-container": "#5f259f",
+                "on-tertiary-fixed": "#002109",
+                "on-tertiary-container": "#49ce6e",
+                "secondary-fixed-dim": "#44d8f1",
+                "on-primary-container": "#cda3ff",
+                "on-tertiary": "#ffffff",
+                "secondary-container": "#58e6ff",
+                "tertiary": "#003915",
+                "outline-variant": "#cdc3d4",
+                "on-primary": "#ffffff",
+                "on-secondary-fixed-variant": "#004e59",
+                "on-secondary-fixed": "#001f25",
+                "on-primary-fixed-variant": "#5f259f",
+                "surface-tint": "#7841b9",
+                "surface-container": "#eeeeee",
+                "surface": "#f9f9f9",
+                "inverse-surface": "#2f3131",
+                "surface-dim": "#dadada",
+                "on-secondary": "#ffffff",
+                "background": "#f9f9f9",
+                "on-tertiary-fixed-variant": "#005322",
+                "on-background": "#1a1c1c",
+                "secondary-fixed": "#a1efff",
+                "outline": "#7c7483",
+                "tertiary-fixed": "#7afc97",
+                "inverse-primary": "#dab9ff",
+                "primary-fixed": "#eedbff",
+                "error-container": "#ffdad6",
+                "primary-fixed-dim": "#dab9ff",
+                "primary": "#470085",
+                "error": "#ba1a1a",
+                "surface-container-high": "#e8e8e8",
+                "on-surface-variant": "#4b4452",
+                "surface-variant": "#e2e2e2",
+                "on-error-container": "#93000a"
+              },
+              "spacing": {
+                "xl": "32px",
+                "gutter": "12px",
+                "lg": "24px",
+                "container-padding": "12px",
+                "sm": "8px",
+                "base": "4px",
+                "xs": "4px",
+                "md": "16px"
+              },
+              "fontSize": {
+                "label-md": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "title-md": ["16px", {"lineHeight": "22px", "fontWeight": "500"}],
+                "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-container-padding py-sm w-full sticky top-0 z-50 bg-primary text-on-primary shadow-sm h-16">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-on-primary-container/30">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional high-quality 3D avatar of a young entrepreneur with stylish glasses and a friendly smile. The background is a soft gradient of purple and teal, matching a modern corporate aesthetic. The lighting is bright and optimistic, perfect for a financial application user profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSstVnYjjRHvLz8Pt_F5dmVA9u8uoLkCEtjfAoM63bjBJcB8zZCz_kK_tdxC-Sq0HT4qRPUEeB2mbzo6d1MOLcjW0KoHpSjQi5WlVDPqxpL9Ymrq_Vh5PWEHLGOQ7nvDPYWhApBmIQxRtaGJ1F13mhllhvqSqnXkZ4xko8iWNbmLunuAgYeCPteDXi1M1PU1FVtHCQhvsnj2dSpzC6sc3S9Qi1uafh5umxaiYisVGL4K-vDlo_B1mr0f7ATwR6243f3pXiHkop23M"/>
+</div>
+<div>
+<p class="text-label-md font-label-md text-primary-fixed-dim">Current Location</p>
+<div class="flex items-center gap-xs">
+<span class="text-title-md font-title-md font-bold">Mumbai, India</span>
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary-container/20 transition-opacity">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary-container/20 transition-opacity relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="relative">
+<!-- Animated Background Component -->
+<div class="absolute inset-0 -z-10 h-64 overflow-hidden">
+
+</div>
+<!-- Dashboard Tab (SCREEN_6) -->
+<section class="tab-content active-tab px-md pt-lg" id="tab-home">
+<!-- Budget Tracker Card -->
+<div class="glass-card rounded-xl p-md mb-lg shadow-sm flex flex-col gap-md">
+<div class="flex justify-between items-center">
+<span class="text-label-lg font-label-lg text-on-surface-variant">Monthly Budget</span>
+<span class="text-primary font-bold text-title-md">₹45,000.00</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[65%] rounded-full"></div>
+</div>
+<div class="flex justify-between text-label-md font-label-md">
+<span class="text-on-surface-variant">Spent: ₹29,250</span>
+<span class="text-primary font-semibold">15 Days Left</span>
+</div>
+</div>
+<!-- Transfer Money Grid (Bento Style) -->
+<div class="mb-xl">
+<h2 class="text-title-lg font-title-lg mb-md">Transfer Money</h2>
+<div class="grid grid-cols-4 gap-gutter">
+<div class="flex flex-col items-center gap-xs">
+<div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-primary hover:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[28px]">person_add</span>
+</div>
+<span class="text-label-md font-label-md text-center">To Contact</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-primary hover:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[28px]">account_balance</span>
+</div>
+<span class="text-label-md font-label-md text-center">To Bank</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-primary hover:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[28px]">history_edu</span>
+</div>
+<span class="text-label-md font-label-md text-center">Self Transfer</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-primary hover:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[28px]">account_balance_wallet</span>
+</div>
+<span class="text-label-md font-label-md text-center">Balance</span>
+</div>
+</div>
+</div>
+<!-- Features Grid -->
+<div class="bg-white rounded-2xl p-md shadow-sm mb-xl">
+<div class="flex justify-between items-center mb-md">
+<h2 class="text-title-md font-title-md">Recharge &amp; Pay Bills</h2>
+<button class="text-secondary font-semibold text-label-lg">View All</button>
+</div>
+<div class="grid grid-cols-4 gap-y-lg">
+<!-- Iterative Icons -->
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[24px] bg-primary/10 p-sm rounded-xl">smartphone</span>
+<span class="text-label-md font-label-md">Mobile</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[24px] bg-primary/10 p-sm rounded-xl">router</span>
+<span class="text-label-md font-label-md">DTH</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[24px] bg-primary/10 p-sm rounded-xl">lightbulb</span>
+<span class="text-label-md font-label-md">Electricity</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[24px] bg-primary/10 p-sm rounded-xl">credit_card</span>
+<span class="text-label-md font-label-md">Credit Card</span>
+</div>
+</div>
+</div>
+<!-- Recent Transactions -->
+<div class="mb-md">
+<div class="flex justify-between items-center mb-md">
+<h2 class="text-title-lg font-title-lg">Recent Transactions</h2>
+<button class="text-secondary font-semibold text-label-lg" onclick="switchTab('history')">See History</button>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="flex items-center gap-md p-md bg-white rounded-xl shadow-sm">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+</div>
+<div class="flex-1">
+<p class="text-title-md font-title-md">Starbucks Coffee</p>
+<p class="text-label-md text-on-surface-variant">Today, 10:24 AM</p>
+</div>
+<p class="text-title-md font-bold text-error">- ₹350.00</p>
+</div>
+<div class="flex items-center gap-md p-md bg-white rounded-xl shadow-sm">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<div class="flex-1">
+<p class="text-title-md font-title-md">Received from Aryan</p>
+<p class="text-label-md text-on-surface-variant">Yesterday, 06:12 PM</p>
+</div>
+<p class="text-title-md font-bold text-tertiary-container">+ ₹1,200.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Wealth/Spending Insights Tab (SCREEN_11) -->
+<section class="tab-content hidden px-md pt-lg" id="tab-wealth">
+<div class="text-center mb-xl">
+<p class="text-label-lg font-label-lg text-on-surface-variant uppercase tracking-wider">Total Spends - November</p>
+<h1 class="text-[32px] font-extrabold text-primary mt-xs">₹42,850.50</h1>
+<div class="inline-flex items-center gap-xs px-sm py-xs bg-error/10 text-error rounded-full mt-sm">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-label-md font-semibold">12% higher than last month</span>
+</div>
+</div>
+<!-- Spending Chart Placeholder -->
+<div class="bg-white rounded-2xl p-md shadow-sm mb-lg">
+<div class="flex justify-between items-center mb-lg">
+<h2 class="text-title-md font-title-md">Weekly Spending</h2>
+<select class="bg-surface-container-low border-none rounded-lg text-label-md font-label-md py-xs pl-xs pr-sm">
+<option>This Week</option>
+<option>Last Week</option>
+</select>
+</div>
+<div class="h-48 flex items-end justify-around gap-xs px-sm">
+<div class="w-full bg-primary/10 rounded-t-lg h-[40%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] px-xs py-1 rounded hidden group-hover:block">₹1.2k</div>
+</div>
+<div class="w-full bg-primary/10 rounded-t-lg h-[65%]"></div>
+<div class="w-full bg-primary rounded-t-lg h-[85%] relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] px-xs py-1 rounded">₹4.8k</div>
+</div>
+<div class="w-full bg-primary/10 rounded-t-lg h-[45%]"></div>
+<div class="w-full bg-primary/10 rounded-t-lg h-[30%]"></div>
+<div class="w-full bg-primary/10 rounded-t-lg h-[55%]"></div>
+<div class="w-full bg-primary/10 rounded-t-lg h-[20%]"></div>
+</div>
+<div class="flex justify-around mt-sm text-label-md text-on-surface-variant font-label-md">
+<span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+</div>
+</div>
+<!-- Top Merchants -->
+<div class="mb-xl">
+<h2 class="text-title-lg font-title-lg mb-md">Top Merchants</h2>
+<div class="grid grid-cols-1 gap-sm">
+<div class="flex items-center gap-md p-md bg-white rounded-xl shadow-sm">
+<div class="w-12 h-12 bg-surface-container rounded-full overflow-hidden">
+<img alt="Amazon" class="w-full h-full object-cover" data-alt="A minimalist logo for a major e-commerce brand, designed with clean corporate lines and a subtle tech aesthetic. The branding uses professional blues and oranges against a crisp white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7usf5hYRlYZdASNawZ9leU3tmzJtb1ZHp6D7YAtM_sahqKrdt-V0PhHoNeANQg-rin1KWlkkaLZGbSWAxoJ5hnXiV6c1QriPjasjGGR_DhLthptFjZXX3Epbqb9kz7_QzYS5zL4RS9JlCnpm-wu-r-4QFBY4NDtPGRR_73LH7HUEcRzSUYSJCb2jbTfCEeCXgNAL9Gv4tnssHJJT7AXFnswoByxB4C-9xGGByH7g5EbSAtT1ydWtIC-1EFAELX4fLU00O9ImgzjI"/>
+</div>
+<div class="flex-1">
+<p class="text-title-md font-title-md">Amazon India</p>
+<p class="text-label-md text-on-surface-variant">8 Transactions</p>
+</div>
+<p class="text-title-md font-bold">₹12,400</p>
+</div>
+<div class="flex items-center gap-md p-md bg-white rounded-xl shadow-sm">
+<div class="w-12 h-12 bg-surface-container rounded-full overflow-hidden">
+<img alt="Zomato" class="w-full h-full object-cover" data-alt="A sleek red food delivery app icon, minimalist and modern. The design is presented in a high-end digital interface style with soft drop shadows and vibrant saturation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-coCQE3jtB6KlNtDsZnQMjK1gLsvDLSBEwlcNW-G1WTKppt3G9bR1KWK7_c6426XWW0pRVfWHeXvHMyKq33mtmBDtezYE3sAuZZ9GKe-bEvfYx5-XU7kYdsu4_xfuPX9DeW9BkoD_9DLc_3O3YAMKNid0YzRJdN3Wzic0Hpae5NkwVNujEGUaXXLajFbvRQR_PudxLwXCPAzbCzfjwby2P_F_iLhhTkuGA325T7JLj0SgG_iytNhL5jpoe4Bsump3fMU1nFibDdE"/>
+</div>
+<div class="flex-1">
+<p class="text-title-md font-title-md">Zomato</p>
+<p class="text-label-md text-on-surface-variant">15 Transactions</p>
+</div>
+<p class="text-title-md font-bold">₹4,250</p>
+</div>
+</div>
+</div>
+</section>
+<!-- History Tab (Consolidated) -->
+<section class="tab-content hidden px-md pt-lg" id="tab-history">
+<h2 class="text-headline-md font-headline-md mb-lg">Transaction History</h2>
+<!-- Filters -->
+<div class="flex gap-sm overflow-x-auto pb-md mb-md no-scrollbar">
+<button class="px-md py-xs bg-primary text-on-primary rounded-full text-label-lg whitespace-nowrap">All</button>
+<button class="px-md py-xs bg-white text-on-surface-variant border border-outline-variant rounded-full text-label-lg whitespace-nowrap">Shopping</button>
+<button class="px-md py-xs bg-white text-on-surface-variant border border-outline-variant rounded-full text-label-lg whitespace-nowrap">Food &amp; Drinks</button>
+<button class="px-md py-xs bg-white text-on-surface-variant border border-outline-variant rounded-full text-label-lg whitespace-nowrap">Transfers</button>
+</div>
+<div class="flex flex-col gap-gutter">
+<p class="text-label-lg font-bold text-on-surface-variant mb-xs">NOVEMBER 2023</p>
+<!-- History Items -->
+<div class="flex items-center gap-md p-md bg-white rounded-xl shadow-sm">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">local_gas_station</span>
+</div>
+<div class="flex-1">
+<p class="text-title-md font-title-md">Shell Petrol Pump</p>
+<p class="text-label-md text-on-surface-variant">24 Nov, 04:30 PM</p>
+</div>
+<p class="text-title-md font-bold text-error">- ₹2,500.00</p>
+</div>
+<div class="flex items-center gap-md p-md bg-white rounded-xl shadow-sm">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">apartment</span>
+</div>
+<div class="flex-1">
+<p class="text-title-md font-title-md">HDFC Rent Pay</p>
+<p class="text-label-md text-on-surface-variant">01 Nov, 10:00 AM</p>
+</div>
+<p class="text-title-md font-bold text-error">- ₹22,000.00</p>
+</div>
+<div class="flex items-center gap-md p-md bg-white rounded-xl shadow-sm">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+</div>
+<div class="flex-1">
+<p class="text-title-md font-title-md">Wallet Top-up</p>
+<p class="text-label-md text-on-surface-variant">28 Oct, 11:20 AM</p>
+</div>
+<p class="text-title-md font-bold text-tertiary-container">+ ₹5,000.00</p>
+</div>
+</div>
+</section>
+<!-- Add Expense View (SCREEN_17 - Modal Overlay) -->
+<div class="fixed inset-0 z-[60] bg-black/50 hidden backdrop-blur-sm transition-opacity duration-300" id="add-expense-modal">
+<div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-[32px] p-xl flex flex-col gap-lg animate-slide-up">
+<div class="flex justify-between items-center">
+<h2 class="text-headline-md font-headline-md">Add New Expense</h2>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center" onclick="toggleAddExpense()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-md">
+<div class="flex flex-col gap-xs">
+<label class="text-label-md font-label-md text-on-surface-variant">Amount</label>
+<div class="flex items-center gap-sm border-b-2 border-primary py-sm">
+<span class="text-[32px] font-bold text-primary">₹</span>
+<input autofocus="" class="w-full text-[32px] font-bold outline-none border-none focus:ring-0 placeholder:text-surface-container-highest" placeholder="0.00" type="number"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs mt-md">
+<label class="text-label-md font-label-md text-on-surface-variant">Category</label>
+<div class="grid grid-cols-4 gap-sm">
+<button class="flex flex-col items-center gap-xs p-sm rounded-xl border border-outline-variant hover:border-primary hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined text-primary">restaurant</span>
+<span class="text-[10px] font-bold">Food</span>
+</button>
+<button class="flex flex-col items-center gap-xs p-sm rounded-xl border border-outline-variant hover:border-primary hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined text-primary">commute</span>
+<span class="text-[10px] font-bold">Travel</span>
+</button>
+<button class="flex flex-col items-center gap-xs p-sm rounded-xl border border-outline-variant hover:border-primary hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined text-primary">shopping_cart</span>
+<span class="text-[10px] font-bold">Shop</span>
+</button>
+<button class="flex flex-col items-center gap-xs p-sm rounded-xl border border-outline-variant hover:border-primary hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined text-primary">more_horiz</span>
+<span class="text-[10px] font-bold">Misc</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-xs mt-md">
+<label class="text-label-md font-label-md text-on-surface-variant">Notes</label>
+<input class="p-md rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary text-body-md" placeholder="What was this for?" type="text"/>
+</div>
+<button class="w-full py-md bg-primary text-on-primary rounded-xl font-bold text-title-md mt-lg shadow-lg hover:opacity-90 transition-opacity" onclick="toggleAddExpense()">
+                        Save Expense
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center z-40 hover:scale-105 active:scale-95 transition-transform" onclick="toggleAddExpense()">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center bg-surface py-xs border-t border-outline-variant shadow-md h-20">
+<button class="flex flex-col items-center justify-center text-primary font-semibold transition-transform duration-150 nav-active" id="nav-home" onclick="switchTab('home')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label-md font-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant transition-transform duration-150" id="nav-wealth" onclick="switchTab('wealth')">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-label-md font-label-md">Wealth</span>
+</button>
+<div class="w-12"></div> <!-- Spacer for FAB logic alignment if needed, but here used for aesthetic gap -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant transition-transform duration-150" onclick="switchTab('stores')">
+<span class="material-symbols-outlined">storefront</span>
+<span class="text-label-md font-label-md">Stores</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant transition-transform duration-150" id="nav-history" onclick="switchTab('history')">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-md font-label-md">History</span>
+</button>
+</nav>
+<script>
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+                tab.classList.remove('active-tab');
+            });
+
+            // Show selected tab
+            const activeTab = document.getElementById('tab-' + tabId);
+            if (activeTab) {
+                activeTab.classList.remove('hidden');
+                activeTab.classList.add('active-tab');
+            }
+
+            // Update Navigation Icons
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.classList.remove('nav-active');
+                const icon = btn.querySelector('.material-symbols-outlined');
+                if (icon) {
+                    icon.style.fontVariationSettings = "'FILL' 0";
+                }
+            });
+
+            const activeNav = document.getElementById('nav-' + tabId);
+            if (activeNav) {
+                activeNav.classList.add('nav-active');
+                const icon = activeNav.querySelector('.material-symbols-outlined');
+                if (icon) {
+                    icon.style.fontVariationSettings = "'FILL' 1";
+                }
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleAddExpense() {
+            const modal = document.getElementById('add-expense-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => modal.classList.add('opacity-100'), 10);
+            } else {
+                modal.classList.remove('opacity-100');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+        }
+
+        // Simple animation trigger for modal
+        document.head.insertAdjacentHTML('beforeend', `
+            <style>
+                @keyframes slideUp {
+                    from { transform: translateY(100%); }
+                    to { transform: translateY(0); }
+                }
+                .animate-slide-up {
+                    animation: slideUp 0.3s ease-out forwards;
+                }
+                .no-scrollbar::-webkit-scrollbar {
+                    display: none;
+                }
+                .no-scrollbar {
+                    -ms-overflow-style: none;
+                    scrollbar-width: none;
+                }
+            </style>
+        `);
+    </script>
+</body></html>
